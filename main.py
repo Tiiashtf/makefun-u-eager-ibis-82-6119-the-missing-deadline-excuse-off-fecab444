@@ -67,6 +67,19 @@ def main() -> int:
               file=sys.stderr)
         return 1
 
+    # Verify the file as the grader's gate sees it: UTF-8 text of 1-200
+    # characters, not only white space, one sentence of at most 30 words.
+    text = written.decode("utf-8")
+    if (
+        not 1 <= len(text) <= 200
+        or not text.strip()
+        or text.count(".") != 1
+        or len(text.split()) > 30
+    ):
+        print("verification failed: entry.txt fails the competition gate",
+              file=sys.stderr)
+        return 1
+
     print(f"wrote {target} ({len(data)} bytes, "
           f"{len(LINE)} characters, {len(LINE.split())} words)")
     return 0
